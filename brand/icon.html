@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body { margin: 0; background: #07090b } svg { display: block; width: 100vw; height: 100vh }</style>
+<script src="draw.js"></script>
+<body>
+<script>
+  // Something stands in the flame, looking out. At 32 px its eyes have to be dots to show at all.
+  document.body.innerHTML = `<svg viewBox="0 0 512 512"><defs>${DEFS}
+    <radialGradient id="night" cx="0.5" cy="0.58" r="0.62"><stop offset="0" stop-color="#5c2a0c"/><stop offset="0.55" stop-color="#20130c"/><stop offset="1" stop-color="#07090b"/></radialGradient></defs>
+    <rect width="512" height="512" fill="url(#night)"/>
+    ${flame(252, 500, 486)}
+    <path d="M112 512C116 452 146 428 196 414C220 407 228 400 228 386C200 368 186 332 188 294C190 248 218 222 256 222C294 222 322 248 324 294C326 332 312 368 284 386C284 400 292 407 316 414C366 428 396 452 400 512Z" fill="#07090b"/>
+    ${innerWidth < 64 ? [-1, 1].map((side) => `<circle cx="${256 + side * 32}" cy="304" r="17" fill="#f4ffb8"/>`).join('') : eyes(256, 304, 46, 0.3, 0)}</svg>`
+  document.body.className = 'ready'
+</script>

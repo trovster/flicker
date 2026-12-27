@@ -1,0 +1,27 @@
+/* Only the letters that the game uses. */
+@font-face { font-family: 'IM Fell Double Pica'; src: url('@fontsource/im-fell-double-pica/files/im-fell-double-pica-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'IM Fell Double Pica'; font-style: italic; src: url('@fontsource/im-fell-double-pica/files/im-fell-double-pica-latin-400-italic.woff2') format('woff2'); font-display: swap; }
+
+:root {
+  --night: #07090b;
+  --cream: #f3dcae;
+  --flame: #ff9d2e;
+  --top: env(safe-area-inset-top, 0px);
+  --right: env(safe-area-inset-right, 0px);
+  --bottom: env(safe-area-inset-bottom, 0px);
+  --left: env(safe-area-inset-left, 0px);
+  font: 19px/1.35 'IM Fell Double Pica', Georgia, serif;
+  color: var(--cream);
+  background: var(--night);
+}
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; height: 100dvh; margin: 0; overflow: hidden; }
+body { overscroll-behavior: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#app { position: fixed; inset: 0; overflow: hidden; overflow: clip; touch-action: none; }
+.standalone #app { position: absolute; height: var(--app-h, 100%); }
+h1, p { margin: 0; }
+p { text-wrap: balance; }
+
+/* The logo is where the splash and the launch images put it. */
+.logo { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(78vw, 460px, 90vh); height: auto; }
+#title p { position: absolute; left: 50%; top: calc(50% + min(78vw, 460px, 90vh) * 0.287 + 14px); translate: -50%; width: min(80vw, 420px); text-align: center; }
