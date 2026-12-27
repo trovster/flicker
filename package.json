@@ -16,7 +16,7 @@
     "startup": "python3 scripts/startup-images.py > /dev/null"
   },
   "dependencies": {
-    "@fontsource/im-fell-double-pica": "^6.0.0",
+    "@fontsource/jost": "^6.0.0",
     "three": "^0.187.0"
   },
   "devDependencies": {

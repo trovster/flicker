@@ -1,27 +1,132 @@
 /* Only the letters that the game uses. */
-@font-face { font-family: 'IM Fell Double Pica'; src: url('@fontsource/im-fell-double-pica/files/im-fell-double-pica-latin-400-normal.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'IM Fell Double Pica'; font-style: italic; src: url('@fontsource/im-fell-double-pica/files/im-fell-double-pica-latin-400-italic.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: Jost; font-weight: 300; src: url('@fontsource/jost/files/jost-latin-300-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: Jost; font-weight: 400; src: url('@fontsource/jost/files/jost-latin-400-normal.woff2') format('woff2'); font-display: swap; }
 
 :root {
   --night: #07090b;
-  --cream: #f3dcae;
-  --flame: #ff9d2e;
+  --pale: #dfe7ea;
+  --dim: #93a1a7;
+  /* Cold for the torch. It warms up when you carry a flame. */
+  --light: #d9eef7;
+  --flame: #ffb648;
+  --logo: min(78vw, 460px, 90vh);
   --top: env(safe-area-inset-top, 0px);
   --right: env(safe-area-inset-right, 0px);
   --bottom: env(safe-area-inset-bottom, 0px);
   --left: env(safe-area-inset-left, 0px);
-  font: 19px/1.35 'IM Fell Double Pica', Georgia, serif;
-  color: var(--cream);
+  font: 300 19px/1.45 Jost, system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--pale);
   background: var(--night);
 }
 * { box-sizing: border-box; }
 html, body { width: 100%; height: 100%; height: 100dvh; margin: 0; overflow: hidden; }
-body { overscroll-behavior: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+body { overscroll-behavior: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 #app { position: fixed; inset: 0; overflow: hidden; overflow: clip; touch-action: none; }
 .standalone #app { position: absolute; height: var(--app-h, 100%); }
-h1, p { margin: 0; }
+#app[data-light='flame'] { --light: #ffd88c; }
+h1, h2, p { margin: 0; font-weight: inherit; }
 p { text-wrap: balance; }
 
+#play, #view, #hud, #title, #card, #panel, #end { position: absolute; inset: 0; width: 100%; height: 100%; }
+#view { display: block; touch-action: none; }
+#app[data-state='play'] #play { cursor: crosshair; }
+
+button { position: relative; min-width: 44px; min-height: 44px; padding: 8px 22px; border: 1px solid rgb(223 231 234 / 0.32); border-radius: 0; background: rgb(7 9 11 / 0.55); color: var(--pale); font: inherit; letter-spacing: 0.1em; cursor: pointer; touch-action: manipulation; transition: border-color 0.2s, color 0.2s, background 0.2s; }
+button:hover { border-color: var(--pale); color: #fff; background: rgb(20 26 30 / 0.7); }
+:focus-visible { outline: 2px solid var(--flame); outline-offset: 3px; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+[hidden] { display: none !important; }
+
+/* Each screen fades over the forest. */
+#title, #card, #panel, #end, #hud { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.5s, visibility 0.5s; }
+#app[data-state='title'] #title, #app[data-state='card'] #card, #app[data-state='panel'] #panel, #app[data-state='end'] #end, #app[data-state='play'] #hud { opacity: 1; visibility: visible; }
+#app[data-state='title'] #title, #app[data-state='card'] #card, #app[data-state='panel'] #panel, #app[data-state='end'] #end { pointer-events: auto; }
+
 /* The logo is where the splash and the launch images put it. */
-.logo { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(78vw, 460px, 90vh); height: auto; }
-#title p { position: absolute; left: 50%; top: calc(50% + min(78vw, 460px, 90vh) * 0.287 + 14px); translate: -50%; width: min(80vw, 420px); text-align: center; }
+.logo { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: var(--logo); height: auto; }
+#title nav { position: absolute; left: 50%; top: calc(50% + var(--logo) * 0.2 + 18px); translate: -50%; width: min(92vw, 520px); }
+
+.words { display: flex; flex-direction: column; align-items: center; gap: 18px; width: min(100%, 560px); max-height: 100%; margin: auto; padding: calc(var(--top) + 20px) calc(var(--right) + 24px) calc(var(--bottom) + 20px) calc(var(--left) + 24px); overflow-y: auto; text-align: center; touch-action: pan-y; }
+#card, #panel, #end { display: grid; }
+#card { font-size: clamp(19px, 2.6vmin + 9px, 25px); background: radial-gradient(ellipse 60% 60%, rgb(5 7 9 / 0.86), rgb(5 7 9 / 0.5)); }
+#card p, #card button { opacity: 0; }
+#app[data-state='card'] #card :is(p, button) { animation: come 1.1s ease-out both; }
+#card p:nth-child(1) { animation-delay: 0.4s !important; }
+#card p:nth-child(2) { animation-delay: 2.3s !important; color: #fff; }
+#card p:nth-child(3) { animation-delay: 4.1s !important; }
+#card p:nth-child(4) { animation-delay: 6.3s !important; color: #fff; }
+#card button { animation-delay: 7.2s !important; margin-top: 10px; }
+#card.hurry :is(p, button) { animation-duration: 0.3s !important; animation-delay: 0s !important; }
+@keyframes come { from { opacity: 0; } to { opacity: 1; } }
+/* What is standing in the trees. */
+.eyes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.eyes i { position: absolute; width: calc(var(--s) * 3.2); height: var(--s); translate: -50% -50%; opacity: 0; transition: opacity 0.5s; }
+.eyes i.open { opacity: 0.9; }
+.eyes i::before, .eyes i::after { content: ''; position: absolute; width: calc(var(--s) * 1.15); height: calc(var(--s) * 0.62); border-radius: 50%; background: #ffe9c8; box-shadow: 0 0 calc(var(--s) * 0.9) rgb(255 214 150 / 0.55); }
+.eyes i::before { left: 0; rotate: 16deg; }
+.eyes i::after { right: 0; rotate: -16deg; }
+
+#panel { background: rgb(5 7 9 / 0.82); }
+#panel .words { gap: 14px; }
+h2 { font-size: 27px; letter-spacing: 0.16em; text-indent: 0.16em; }
+label { display: flex; align-items: center; gap: 14px; width: min(100%, 380px); min-height: 44px; text-align: left; cursor: pointer; }
+small { display: block; font-size: 15px; line-height: 1.3; color: var(--dim); }
+input { accent-color: var(--flame); }
+[type='checkbox']:not([switch]) { flex: none; width: 22px; height: 22px; margin: 0; }
+.range { justify-content: space-between; }
+[type='range'] { width: 180px; height: 44px; margin: 0; touch-action: pan-x; }
+#controls { max-width: 420px; font-size: 16px; color: var(--dim); white-space: pre-line; }
+
+#end { background: rgb(4 5 6 / 0.94); font-size: 24px; }
+#end p { color: #fff; }
+#end #tally { font-size: 17px; color: var(--dim); }
+#app[data-state='end'] #end :is(p, button) { animation: come 1.6s ease-out both; }
+#end p:nth-child(2) { animation-delay: 1.8s !important; }
+#end p:nth-child(3), #end button { animation-delay: 3.8s !important; }
+
+#line, #hint { position: absolute; left: 50%; translate: -50%; width: min(86vw, 640px); text-align: center; text-shadow: 0 0 14px #000, 0 0 5px #000; opacity: 0; transition: opacity 0.9s; }
+#line { top: calc(var(--top) + 15%); font-size: clamp(21px, 2.4vmin + 11px, 29px); color: #fff; }
+#hint { bottom: calc(var(--bottom) + 74px); font-size: 17px; font-weight: 400; color: var(--light); transition-duration: 0.35s; }
+#line.on, #hint.on { opacity: 1; }
+
+#trail { position: absolute; left: 50%; bottom: calc(var(--bottom) + 14px); translate: -50%; width: min(100% - var(--left) - var(--right) - 40px, 780px); height: 34px; }
+#trail svg { display: block; width: 100%; height: 100%; overflow: visible; }
+#trail circle, #trail path { transition: fill 0.8s, stroke 0.8s, opacity 0.8s; }
+#trail .dot { fill: #7c8a90; opacity: 0.42; }
+#trail .dot.on { fill: var(--light); opacity: 0.95; }
+#trail g.stop { fill: none; stroke: #8b9aa1; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.6; }
+#trail g.stop.on { stroke: #d9eef7; opacity: 1; }
+#trail g.stop.on.warm { stroke: #ffb648; }
+#trail #you { fill: #fff; filter: drop-shadow(0 0 4px var(--light)) drop-shadow(0 0 9px var(--light)); }
+
+.icon { padding: 0; border-color: transparent; background: none; }
+.icon svg { display: block; width: 24px; height: 24px; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+#pause, #light { position: absolute; top: calc(var(--top) + 8px); right: calc(var(--right) + 8px); opacity: 0.6; }
+#light { right: calc(var(--right) + 60px); }
+#light svg { stroke-linejoin: round; overflow: visible; }
+#light[aria-pressed='true'] { color: var(--light); opacity: 1; }
+#light[aria-pressed='true'] svg { fill: currentColor; }
+#app[data-light='flame'] #light .torch, #app:not([data-light='flame']) #light .flame, #light[aria-pressed='false'] .rays { display: none; }
+/* Where the right thumb already is, and big enough to find in a hurry. */
+@media (pointer: coarse) {
+  #light { top: auto; right: calc(var(--right) + 16px); bottom: calc(var(--bottom) + 62px); width: 64px; height: 64px; border-color: rgb(223 231 234 / 0.25); border-radius: 50%; background: rgb(7 9 11 / 0.35); opacity: 0.85; }
+  #light svg { width: 30px; height: 30px; }
+}
+@media (pointer: coarse) and (max-aspect-ratio: 1) { #hint { bottom: calc(var(--bottom) + 142px); } }
+#app[data-state='play'] #hud button { pointer-events: auto; }
+#pause:hover, #light:hover, #pause:focus-visible, #light:focus-visible { opacity: 1; }
+#walk, #point { position: absolute; left: 0; top: 0; width: 116px; height: 116px; margin: -58px; border: 1px solid rgb(223 231 234 / 0.25); border-radius: 50%; opacity: 0; transition: opacity 0.2s; }
+#walk.on, #point.on { opacity: 1; }
+#walk i, #point i { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: var(--light); opacity: 0.35; }
+
+@media (max-aspect-ratio: 1) { .eyes i:nth-child(5), .eyes i:nth-child(6) { display: none; } }
+@media (max-height: 420px) {
+  .words { gap: 8px; }
+  #card { font-size: 18px; }
+  #card .words { width: min(100%, 720px); }
+  #panel .words { gap: 4px; width: min(100%, 640px); }
+  h2 { font-size: 22px; }
+  #controls { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: 0.01s !important; animation-duration: 0.01s !important; } }

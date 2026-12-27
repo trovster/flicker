@@ -19,12 +19,12 @@
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Flicker: Keep it lit. Keep moving. A walker with a torch in a dark forest. Between them and the next camp fire stands something tall, with antlers and glowing eyes." />
+    <meta property="og:image:alt" content="Flicker: Keep it lit. Keep moving. A child in a red coat shines a torch through a dark, misty forest. Three tall figures with pale eyes stand among the trees, just out of its light." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Flicker" />
     <meta name="twitter:description" content="Keep it lit. Keep moving." />
     <meta name="twitter:image" content="__SITE_URL__assets/img/og-image.jpg" />
-    <meta name="twitter:image:alt" content="Flicker: Keep it lit. Keep moving. A walker with a torch in a dark forest. Between them and the next camp fire stands something tall, with antlers and glowing eyes." />
+    <meta name="twitter:image:alt" content="Flicker: Keep it lit. Keep moving. A child in a red coat shines a torch through a dark, misty forest. Three tall figures with pale eyes stand among the trees, just out of its light." />
     <link rel="canonical" href="__SITE_URL__" />
     <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%assets/ui/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%assets/ui/apple-touch-icon.png" />
@@ -74,10 +74,10 @@
     <style>
       html { background: #07090b; }
       /* Matches the iOS launch images (scripts/startup-images.py). */
-      #splash { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; padding: 24px; background: #07090b; color: #f3dcae; font: 600 18px/1.4 Georgia, serif; text-align: center; transition: opacity 0.4s, visibility 0.4s; }
+      #splash { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; padding: 24px; background: #07090b; color: #dfe7ea; font: 400 18px/1.4 system-ui, sans-serif; text-align: center; transition: opacity 0.4s, visibility 0.4s; }
       #splash.done { opacity: 0; visibility: hidden; pointer-events: none; }
       #splash img { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(78vw, 460px, 90vh); height: auto; }
-      #splash progress { position: absolute; left: 50%; top: calc(50% + min(78vw, 460px, 90vh) * 0.287 + 20px); translate: -50%; width: 140px; height: 8px; border: 0; border-radius: 4px; overflow: hidden; appearance: none; -webkit-appearance: none; background: rgb(255 243 220 / 0.2); }
+      #splash progress { position: absolute; left: 50%; top: calc(50% + min(78vw, 460px, 90vh) * 0.2 + 20px); translate: -50%; width: 140px; height: 8px; border: 0; border-radius: 4px; overflow: hidden; appearance: none; -webkit-appearance: none; background: rgb(255 243 220 / 0.2); }
       #splash progress::-webkit-progress-bar { background: none; }
       #splash progress::-webkit-progress-value { background: #ff9d2e; border-radius: 4px; }
       #splash progress::-moz-progress-bar { background: #ff9d2e; }
@@ -106,11 +106,52 @@
     </script>
   </head>
   <body>
-    <div id="app" data-state="title">
+    <div id="app" data-state="loading">
+      <div id="play"><canvas id="view" role="img" aria-label="A dark forest, seen from the side. You are a small figure in a red coat, carrying the only light."></canvas></div>
+      <div id="hud">
+        <p id="line" role="status"></p>
+        <p id="hint" role="status"></p>
+        <div id="walk"><i></i></div><div id="point"><i></i></div>
+        <div id="trail" role="progressbar" aria-label="How far you have walked" aria-valuemin="0" aria-valuemax="100"></div>
+        <button id="light" class="icon" aria-label="Torch" aria-pressed="false">
+          <svg class="torch" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path d="M7 5.500h10l-2.600 5v11a1 1 0 0 1-1 1h-2.800a1 1 0 0 1-1-1v-11z" /><path class="rays" d="M12 2.500v-3.500M6.500 2.500l-2-2.800M17.500 2.500l2-2.800" /></g></svg>
+          <svg class="flame" viewBox="0 0 24 24" aria-hidden="true"><path vector-effect="non-scaling-stroke" transform="translate(12 22) scale(0.195)" d="M0 0C-25 0-35-18-31-37C-28-52-13-60-11-77C-10-86-13-94-9-101C6-93 15-79 14-65C19-69 21-75 20-81C31-68 36-49 33-32C30-12 21 0 0 0Z" /></svg>
+        </button>
+        <button id="pause" class="icon" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14" /></svg></button>
+      </div>
       <main id="title">
         <h1><img class="logo" src="%BASE_URL%assets/ui/logo.webp" width="1200" height="640" alt="Flicker: Keep it lit. Keep moving." /></h1>
-        <p>Not built yet. Something in the woods isn’t finished.</p>
+        <nav><button id="carry" hidden>Carry on</button><button id="begin">Begin</button><button id="settings">Settings</button></nav>
       </main>
+      <section id="card" aria-label="The story so far">
+        <div class="eyes" aria-hidden="true"></div>
+        <div class="words">
+          <p>You zipped the tent shut before you went to sleep.</p>
+          <p>It’s open now.</p>
+          <p>There’s a hut on the far side of the wood, with a light in its window. It’s a long walk, and something is standing in the trees.</p>
+          <p>They only hide while you can see.</p>
+          <button id="take">Take the torch</button>
+        </div>
+      </section>
+      <section id="panel" aria-labelledby="panel-name">
+        <div class="words">
+          <h2 id="panel-name">Paused</h2>
+          <label><input type="checkbox" id="sound" /><span>Sound</span></label>
+          <label><input type="checkbox" id="steady" /><span>Steady light<small>Lights fade slowly when they fail, and never shudder.</small></span></label>
+          <label class="range"><span>Brightness</span><input type="range" id="bright" min="0.7" max="1.8" step="0.05" /></label>
+          <p id="controls"></p>
+          <nav><button id="resume">Carry on</button><button id="again">Start again</button></nav>
+          <nav id="skip" aria-label="For testing" hidden><button id="skip-fire">Skip to the fire</button><button id="skip-end">Skip to the end</button></nav>
+        </div>
+      </section>
+      <section id="end" aria-label="The end">
+        <div class="words">
+          <p>Your tent wasn’t safe.</p>
+          <p>Neither is the hut.</p>
+          <p id="tally"></p>
+          <button id="replay">Walk it again</button>
+        </div>
+      </section>
       <div id="splash" role="status"><img src="%BASE_URL%assets/ui/logo.webp" width="1200" height="640" alt="Flicker: Keep it lit. Keep moving." /><progress max="1" value="0" aria-label="Loading"></progress></div>
     </div>
     <script type="module" src="/src/main.ts"></script>
