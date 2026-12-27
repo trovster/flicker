@@ -37,9 +37,9 @@ export function tread(x: number, z = 0) {
 export const path = (x: number) => { const on = smooth(4.2, 2.8, Math.abs(x - BECK)); return ground(x, 0) * (1 - on) + DECK * on }
 
 export interface Trunk { x: number; z: number; r: number; size: number; tall: number; spin: number; /** Which of the shapes it is: pines, then dead ones. */ shape: number }
-/** Every tree, in order along the path. Those in front of it are few, and only ever black shapes. */
+/** Every tree, in order along the path. */
 export function forest(seed: number): Trunk[] {
-  const random = rng(seed), trunks: Trunk[] = []
+  const random = rng(seed), trunks: Trunk[] = [], looks = (x: number, kind: number) => x < 104 ? Math.floor(kind * 4) : x < 200 ? 1 + Math.floor(kind * 4) : x < 262 ? 2 + Math.floor(kind * 4) : 4 + Math.floor(kind * 2)
   for (let x = -16; x < HUT.x + 26; x += 3) for (let z = 5.5; z > 4 - FAR; z -= 2.1) {
     const px = x + random() * 2.6, pz = z - random() * 1.8, size = 0.8 + random() ** 2 * 1.3, roll = random(), kind = random(), tall = 0.9 + random() * 0.3, spin = random() * 6.28
     // Thick at first, thinner once everything is dead, and open round the hut.
@@ -47,7 +47,13 @@ export function forest(seed: number): Trunk[] {
     if (roll < (pz > 1 ? 0.9 : pz > -5 ? 0.72 : pz > -14 ? 0.7 : 0.66) + thin) continue
     if (Math.abs(pz) < 1.5 || (pz > 1 && pz < 3.4) || bank(px, pz) < 0.9 || (pz > -3.4 && pz < 0 && px > FENCE[0] - 1 && px < FENCE[1] + 1) || Math.hypot(px - SWING, pz + 2) < 2.4 || Math.hypot(px - SIGN, pz + 1.4) < 1.6) continue
     if (STOPS.some((s) => s.kind === 'hut' ? Math.abs(px - s.x) < 7 && pz > -10 : Math.hypot(px - s.x, pz - s.z) < 3.8 || (pz > 1 && Math.abs(px - s.x) < 5))) continue
-    trunks.push({ x: px, z: pz, r: 0.23 * size, size, tall, spin, shape: px < 104 ? Math.floor(kind * 4) : px < 200 ? 1 + Math.floor(kind * 4) : px < 262 ? 2 + Math.floor(kind * 4) : 4 + Math.floor(kind * 2) })
+    trunks.push({ x: px, z: pz, r: 0.23 * size, size, tall, spin, shape: looks(px, kind) })
+  }
+  // Black shapes that pass between you and the camera: the nearer they are to it, the bigger and quicker. Never at a checkpoint, where you wake, in front of what you're meant to see, or where the artwork is photographed (32).
+  const front = rng(seed + 99); for (let x = 15; x < HUT.x - 9; x += 4.5 + front() * 5.5) {
+    const z = 3.6 + front() ** 1.5 * 5, size = 0.75 + front() * 0.45, tall = 0.9 + front() * 0.3, spin = front() * 6.28, shape = looks(x, front())
+    if (bank(x, z) < 0.9 || STOPS.some((s) => Math.abs(x - s.x) < 5) || [SWING, SIGN, 32].some((k) => Math.abs(x - k) < 4) || trunks.some((t) => t.z > 1 && Math.abs(t.x - x) < 3)) continue
+    trunks.push({ x, z, r: 0.23 * size, size, tall, spin, shape })
   }
   return trunks.sort((a, b) => a.x - b.x)
 }
