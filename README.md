@@ -11,7 +11,7 @@
 A dark, eerie walk through a forest with only the light you carry. You wake in a tent that you zipped shut, and it's open. There's a hut on the far side of the wood with a light in its window. The things in the trees only hide while you can see.
 
 - **The torch** is cold and narrow. Whatever it points at goes away, and whatever it doesn't comes closer. It shudders, cuts out, and stays out until you switch it back on.
-- **The flame** comes later, when the batteries die. It's warm and lights every side, but it burns down, and the wind puts it out. Hold it out towards them to keep them further back, and stand still to shelter it. You stop walking while you light either one. The lighter takes much longer than a switch, but you can keep walking while you use it.
+- **The flame** comes later, when the batteries die. It's warm and lights every side, but it burns down, and the wind puts it out. Hold it out towards them to keep them further back, and stand still to shelter it. You stop walking while you light either one, and the lighter takes much longer than a switch.
 - **Checkpoints** are places that nothing will come near: fallen torches among fireflies at first, then camp fires. If you're caught, you wake at the last one. The dots along the bottom show how far you've come, and how far there is to go.
 
 It takes about seven minutes, if nothing catches you.
@@ -22,7 +22,7 @@ It takes about seven minutes, if nothing catches you.
 | **Walk quicker** | Shift | Push further |
 | **Point your light** | Mouse, or W and S | Right thumb |
 | **Switch it on, or strike the lighter** | Click the torch or the flame, or its button. L, Space or E | Tap the torch or the flame, or its button |
-| **Put your light out** | The same, or L | The same |
+| **Put your light out** | Click it, or its button. L | Tap it, or its button |
 | **Pause, sound** | Esc or P, M | The button in the corner |
 
 **The light flickers.** It never turns brighter or darker more than three times in any second, and a test checks that over whole nights. **Steady light**, in the settings, stops the shudder altogether. It's on from the start if your device asks for less motion.
